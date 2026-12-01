@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&A Comfort Stock Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>M&A Comfort</h1>
+        <p>Shop Stock Management System</p>
+    </header>
+
+    <main>
+
+        <!-- Stock Dashboard -->
+        <section class="dashboard">
+            <h2>Stock Dashboard</h2>
+
+            <div class="summary">
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p id="totalProducts">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Stock</h3>
+                    <p id="totalStock">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Low Stock</h3>
+                    <p id="lowStock">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales and Profit Dashboard -->
+        <section class="profit-dashboard">
+            <h2>Sales & Profit Dashboard</h2>
+
+            <div class="summary">
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <p id="totalRevenue">₦0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Cost</h3>
+                    <p id="totalCost">₦0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Gross Profit</h3>
+                    <p id="totalProfit">₦0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add New Product -->
+        <section class="add-product">
+            <h2>Add New Product</h2>
+
+            <form id="productForm">
+
+                <label>Choose Product</label>
+                <select id="productCategory">
+                    <option value="Kisskids Diapers">Kisskids Diapers</option>
+                    <option value="My Girl Pad">My Girl Pad</option>
+                    <option value="Kisskids Wipes">Kisskids Wipes</option>
+                </select>
+
+                <label>Product Type</label>
+                <select id="productVariant"></select>
+
+                <div id="diaperSizeBox">
+                    <label>Diaper Size</label>
+                    <select id="diaperSize">
+                        <option value="2">Size 2</option>
+                        <option value="3">Size 3</option>
+                        <option value="4">Size 4</option>
+                        <option value="5">Size 5</option>
+                    </select>
+                </div>
+
+                <label>Stock Unit</label>
+                <select id="stockUnit">
+                    <option value="loose">Individual units</option>
+                    <option value="pack">Full packs / cartons</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Enter quantity"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Add Stock</button>
+
+            </form>
+        </section>
+
+        <!-- Record a Sale -->
+        <section class="sales-section">
+            <h2>Record a Sale</h2>
+
+            <form id="salesForm">
+
+                <label>Choose Product</label>
+                <select id="salesCategory">
+                    <option value="Kisskids Diapers">Kisskids Diapers</option>
+                    <option value="My Girl Pad">My Girl Pad</option>
+                    <option value="Kisskids Wipes">Kisskids Wipes</option>
+                </select>
+
+                <label>Product Type</label>
+                <select id="salesVariant"></select>
+
+                <div id="salesSizeBox">
+                    <label>Diaper Size</label>
+                    <select id="salesSize">
+                        <option value="2">Size 2</option>
+                        <option value="3">Size 3</option>
+                        <option value="4">Size 4</option>
+                        <option value="5">Size 5</option>
+                    </select>
+                </div>
+
+                <label>What did you sell?</label>
+                <select id="salesUnit">
+                    <option value="loose">Individual units</option>
+                    <option value="pack">Full packs / cartons</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="salesQuantity"
+                    placeholder="Enter quantity sold"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Record Sale</button>
+
+            </form>
+        </section>
+
+<!-- Sales History -->
+
+<!-- Price Management -->
+<section class="price-management">
+    <h2>Price Management</h2>
+
+    <form id="priceForm">
+
+        <label>Choose Product</label>
+        <select id="priceCategory">
+            <option value="Kisskids Diapers">Kisskids Diapers</option>
+            <option value="My Girl Pad">My Girl Pad</option>
+            <option value="Kisskids Wipes">Kisskids Wipes</option>
+        </select>
+
+        <label>Product Type</label>
+        <select id="priceVariant"></select>
+
+        <label>Individual Selling Price (₦)</label>
+        <input type="number" id="individualPrice" min="0" required>
+
+        <label>Pack Selling Price (₦)</label>
+        <input type="number" id="packPrice" min="0" required>
+
+        <label>Buying Price (₦)</label>
+        <input type="number" id="buyingPrice" min="0" required>
+
+        <button type="submit">Update Prices</button>
+
+    </form>
+</section>
+
+<section class="sales-history">
+    <h2>Sales History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Revenue</th>
+                <th>Profit</th>
+<th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="salesTable"></tbody>
+    </table>
+</section>
+
+<!-- Available Stock -->
+<section class="stock-list">
+    <h2>Available Stock</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Individual Units</th>
+                <th>Packs / Cartons</th>
+                <th>Individual Price</th>
+                <th>Pack / Carton Price</th>
+            </tr>
+        </thead>
+
+        <tbody id="stockTable"></tbody>
+    </table>
+</section>        
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
